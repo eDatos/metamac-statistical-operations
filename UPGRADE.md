@@ -17,7 +17,7 @@ actualización de la versión 1.0.0 a la 2.0.0.*
 ## 6.4.0 a 6.4.1-SNAPSHOT
 * **Atención especial IBESTAT:** Hay una petición de cambio de datos. Por tanto, hay scripts que **SÓLO se ejecutarán en IBESTAT**:
 
-- 1. Ejecutar sólo en IBESTAT los scripts de la carpeta etc/changes-from-release/6.4.0/db/postgresql/ibestat. El ISTAC e IESTADIS no requieren cambios de datos
+- 1. Ejecutar sólo en IBESTAT los scripts de la carpeta etc/changes-from-release/6.4.0/db/postgresql/ibestat. El resto de institutos no requieren cambios de datos.
 
 ## 6.2.0 a 6.2.1
 - Se han realizado cambios en la base de datos, por ello se proveen una serie de scripts SQL para adaptarse a la nueva versión.

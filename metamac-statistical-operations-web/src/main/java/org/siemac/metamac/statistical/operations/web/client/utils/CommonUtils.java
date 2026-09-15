@@ -64,14 +64,6 @@ public class CommonUtils {
         return edatosMigrationStatusEnumHashMap;
     }
 
-    public static void setStatusEnumHashMap(LinkedHashMap<String, String> statusEnumTranslations) {
-        statusEnumHashMap = statusEnumTranslations;
-    }
-
-    public static void setEdatosMigrationStatusEnumHashMap(LinkedHashMap<String, String> edatosMigrationStatusEnumTranslations) {
-        edatosMigrationStatusEnumHashMap = edatosMigrationStatusEnumTranslations;
-    }
-
     public static String getProcStatusName(ProcStatusEnum procStatusEnum) {
         if (procStatusEnum != null) {
             return getCoreMessages().getString(getCoreMessages().procStatusEnum() + procStatusEnum.getName());

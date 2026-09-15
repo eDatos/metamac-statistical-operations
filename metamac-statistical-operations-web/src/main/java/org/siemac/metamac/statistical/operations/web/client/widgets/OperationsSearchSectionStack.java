@@ -31,8 +31,6 @@ public class OperationsSearchSectionStack extends BaseAdvancedSearchSectionStack
 
     SelectItem                      officialityTypes;
     List<OfficialityTypeDto>        officialityTypeDtos;
-    SelectItem                      productionVersionProcStatus;
-    SelectItem                      edatosMigrationStatus;
 
     public OperationsSearchSectionStack() {
 
@@ -50,9 +48,9 @@ public class OperationsSearchSectionStack extends BaseAdvancedSearchSectionStack
         advancedSearchForm.setVisible(false);
         TextItem title = new TextItem(OperationDS.TITLE, getConstants().operationTitle());
         TextItem code = new TextItem(OperationDS.CODE, getConstants().operationCode());
-        productionVersionProcStatus = new SelectItem(OperationDS.STATUS, getConstants().operationStatus());
+        SelectItem productionVersionProcStatus = new SelectItem(OperationDS.STATUS, getConstants().operationStatus());
         productionVersionProcStatus.setValueMap(CommonUtils.getStatusEnumHashMap());
-        edatosMigrationStatus = new SelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus());
+        SelectItem edatosMigrationStatus = new SelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus());
         edatosMigrationStatus.setValueMap(CommonUtils.getEdatosMigrationStatusEnumHashMap());
 
         CustomButtonItem searchItem = new CustomButtonItem(ADVANCED_SEARCH_ITEM_NAME, MetamacWebCommon.getConstants().search());
@@ -119,7 +117,5 @@ public class OperationsSearchSectionStack extends BaseAdvancedSearchSectionStack
     public void setOperationsLists(List<OfficialityTypeDto> officialityTypeDtos) {
         this.officialityTypeDtos = officialityTypeDtos;
         officialityTypes.setValueMap(OperationsListUtils.getOfficialityTypeHashMap(officialityTypeDtos));
-        productionVersionProcStatus.setValueMap(CommonUtils.getStatusEnumHashMap());
-        edatosMigrationStatus.setValueMap(CommonUtils.getEdatosMigrationStatusEnumHashMap());
     }
 }

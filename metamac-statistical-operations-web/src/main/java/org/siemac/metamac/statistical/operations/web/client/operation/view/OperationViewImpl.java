@@ -1176,8 +1176,6 @@ public class OperationViewImpl extends ViewWithUiHandlers<OperationUiHandlers> i
 		this.officialityTypeDtos = officialityTypeDtos;
 		surveyType.setValueMap(OperationsListUtils.getSurveyTypeHashMap(surveyTypeDtos));
 		officialityType.setValueMap(OperationsListUtils.getOfficialityTypeHashMap(officialityTypeDtos));
-		statusItem.setValueMap(CommonUtils.getStatusEnumHashMap());
-		edatosMigrationStatusItem.setValueMap(CommonUtils.getEdatosMigrationStatusEnumHashMap());
 	}
 
 	@Override

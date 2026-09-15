@@ -8,7 +8,6 @@ import org.siemac.metamac.statistical.operations.web.client.enums.ToolStripButto
 import org.siemac.metamac.statistical.operations.web.client.events.SelectMenuButtonEvent;
 import org.siemac.metamac.statistical.operations.web.client.events.SelectMenuButtonEvent.SelectMenuButtonHandler;
 import org.siemac.metamac.statistical.operations.web.client.events.UpdateOperationsListsEvent;
-import org.siemac.metamac.statistical.operations.web.client.utils.CommonUtils;
 import org.siemac.metamac.statistical.operations.web.client.view.handlers.MainPageUiHandlers;
 import org.siemac.metamac.statistical.operations.web.shared.GetHelpUrlAction;
 import org.siemac.metamac.statistical.operations.web.shared.GetHelpUrlResult;
@@ -200,8 +199,6 @@ public class MainPagePresenter extends Presenter<MainPagePresenter.MainPageView,
 
             @Override
             public void onWaitSuccess(GetOperationsListsResult result) {
-                CommonUtils.setStatusEnumHashMap(result.getStatusEnumTranslations());
-                CommonUtils.setEdatosMigrationStatusEnumHashMap(result.getEdatosMigrationStatusEnumTranslations());
                 UpdateOperationsListsEvent.fire(MainPagePresenter.this, result.getSurveyTypeDtos(), result.getInstanceTypeDtos(), result.getSurveySourceDtos(), result.getOfficialityTypeDtos(),
                         result.getCollMethodDtos(), result.getCostDtos());
             }

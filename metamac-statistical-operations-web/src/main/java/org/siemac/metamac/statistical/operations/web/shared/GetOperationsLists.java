@@ -1,6 +1,5 @@
 package org.siemac.metamac.statistical.operations.web.shared;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 
 import org.siemac.metamac.statistical.operations.core.dto.CollMethodDto;
@@ -33,11 +32,5 @@ public class GetOperationsLists {
 
     @Out(6)
     List<CostDto>            costDtos;
-
-    @Out(7)
-    LinkedHashMap<String, String> statusEnumTranslations;
-
-    @Out(8)
-    LinkedHashMap<String, String> edatosMigrationStatusEnumTranslations;
 
 }

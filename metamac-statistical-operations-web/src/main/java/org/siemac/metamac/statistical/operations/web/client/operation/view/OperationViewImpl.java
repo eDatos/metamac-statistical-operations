@@ -58,7 +58,9 @@ import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomCheckboxItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomDateItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomLinkItem;
+import org.siemac.metamac.web.common.client.utils.ApplicationEditionLanguages;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomSelectItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomTextItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.ExternalItemLinkItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.MultiLanguageRichTextEditorItem;
@@ -141,8 +143,8 @@ public class OperationViewImpl extends ViewWithUiHandlers<OperationUiHandlers> i
 	private GroupDynamicForm   productionDescriptorsForm;
 	private GroupDynamicForm   productionDescriptorsEditionForm;
 	private CustomCheckboxItem currentlyActiveItem;
-	private CustomSelectItem   statusItem;
-	private CustomSelectItem   edatosMigrationStatusItem;
+	private I18nSelectItem     statusItem;
+	private I18nSelectItem     edatosMigrationStatusItem;
 
 	// DIFUSSION AND PUBLICATION
 	private GroupDynamicForm   diffusionForm;
@@ -820,8 +822,7 @@ public class OperationViewImpl extends ViewWithUiHandlers<OperationUiHandlers> i
 		currentlyActiveItem = new CustomCheckboxItem(OperationDS.CURRENTLY_ACTIVE, getConstants().operationCurrentlyActive());
 
 
-		statusItem = new CustomSelectItem(OperationDS.STATUS, getConstants().operationStatus());
-		statusItem.setValueMap(CommonUtils.getStatusEnumHashMap());
+		statusItem = new I18nSelectItem(OperationDS.STATUS, getConstants().operationStatus(), CommonUtils.getStatusEnumValueToKey(), ApplicationEditionLanguages.getCurrentLocale());
 		statusItem.setValidators(new CustomRequiredValidator() {
 
 			@Override
@@ -830,8 +831,8 @@ public class OperationViewImpl extends ViewWithUiHandlers<OperationUiHandlers> i
 			}
 		});
 
-		edatosMigrationStatusItem = new CustomSelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus());
-		edatosMigrationStatusItem.setValueMap(CommonUtils.getEdatosMigrationStatusEnumHashMap());
+		edatosMigrationStatusItem = new I18nSelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus(), CommonUtils.getEdatosMigrationStatusEnumValueToKey(),
+				ApplicationEditionLanguages.getCurrentLocale());
 		edatosMigrationStatusItem.setRequired(true);
 
 		ViewTextItem procStatus = new ViewTextItem(OperationDS.PROC_STATUS, getConstants().operationProcStatus());

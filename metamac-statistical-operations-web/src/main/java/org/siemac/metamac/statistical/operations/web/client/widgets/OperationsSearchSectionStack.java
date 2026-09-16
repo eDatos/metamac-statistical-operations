@@ -14,10 +14,12 @@ import org.siemac.metamac.statistical.operations.web.client.utils.OperationsList
 import org.siemac.metamac.statistical.operations.web.shared.criteria.OperationCriteria;
 import org.siemac.metamac.web.common.client.MetamacWebCommon;
 import org.siemac.metamac.web.common.client.constants.CommonWebConstants;
+import org.siemac.metamac.web.common.client.utils.ApplicationEditionLanguages;
 import org.siemac.metamac.web.common.client.widgets.BaseAdvancedSearchSectionStack;
 import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomDateItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 
 import com.smartgwt.client.widgets.form.fields.FormItem;
 import com.smartgwt.client.widgets.form.fields.SelectItem;
@@ -48,10 +50,10 @@ public class OperationsSearchSectionStack extends BaseAdvancedSearchSectionStack
         advancedSearchForm.setVisible(false);
         TextItem title = new TextItem(OperationDS.TITLE, getConstants().operationTitle());
         TextItem code = new TextItem(OperationDS.CODE, getConstants().operationCode());
-        SelectItem productionVersionProcStatus = new SelectItem(OperationDS.STATUS, getConstants().operationStatus());
-        productionVersionProcStatus.setValueMap(CommonUtils.getStatusEnumHashMap());
-        SelectItem edatosMigrationStatus = new SelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus());
-        edatosMigrationStatus.setValueMap(CommonUtils.getEdatosMigrationStatusEnumHashMap());
+        I18nSelectItem productionVersionProcStatus = new I18nSelectItem(OperationDS.STATUS, getConstants().operationStatus(), CommonUtils.getStatusEnumValueToKey(),
+                ApplicationEditionLanguages.getCurrentLocale());
+        I18nSelectItem edatosMigrationStatus = new I18nSelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus(), CommonUtils.getEdatosMigrationStatusEnumValueToKey(),
+                ApplicationEditionLanguages.getCurrentLocale());
 
         CustomButtonItem searchItem = new CustomButtonItem(ADVANCED_SEARCH_ITEM_NAME, MetamacWebCommon.getConstants().search());
         searchItem.setColSpan(4);

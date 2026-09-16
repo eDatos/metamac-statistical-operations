@@ -36,6 +36,7 @@ public class CommonUtils {
 
     private static final String                                          STATUS_ENUM_PREFIX                  = "statusEnum";
     private static final String                                          EDATOS_MIGRATION_STATUS_ENUM_PREFIX = "edatosMigrationStatusEnum";
+    private static final String                                          PROC_STATUS_ENUM_PREFIX             = "procStatusEnum";
 
     private static final EnumMap<StreamMessageStatusEnum, ImageResource> ICON_STREAM_MESSAGE_STATUS = new EnumMap(StreamMessageStatusEnum.class);
 
@@ -72,7 +73,7 @@ public class CommonUtils {
 
     public static String getProcStatusName(ProcStatusEnum procStatusEnum) {
         if (procStatusEnum != null) {
-            return getCoreMessages().getString(getCoreMessages().procStatusEnum() + procStatusEnum.getName());
+            return I18nEnumMessages.get(ApplicationEditionLanguages.getCurrentLocale(), PROC_STATUS_ENUM_PREFIX + procStatusEnum.getName(), procStatusEnum.getName());
         }
         return StringUtils.EMPTY;
     }

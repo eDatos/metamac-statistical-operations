@@ -214,7 +214,7 @@ public class FamilyViewImpl extends ViewWithUiHandlers<FamilyUiHandlers> impleme
 
         // PRODUCTION DESCRIPTORS FORM
 
-        productionDescriptorsForm.setValue(FamilyDS.PROC_STATUS, OperationsWeb.getCoreMessages().getString(OperationsWeb.getCoreMessages().procStatusEnum() + familyDto.getProcStatus().getName()));
+        productionDescriptorsForm.setValue(FamilyDS.PROC_STATUS, CommonUtils.getProcStatusName(familyDto.getProcStatus()));
         productionDescriptorsForm.setValue(FamilyDS.CREATED_DATE, familyDto.getCreatedDate());
         productionDescriptorsForm.setValue(FamilyDS.INTERNAL_INVENTORY_DATE, familyDto.getInternalInventoryDate());
 
@@ -241,8 +241,7 @@ public class FamilyViewImpl extends ViewWithUiHandlers<FamilyUiHandlers> impleme
 
         // PRODUCTION DESCRIPTORS FORM
 
-        productionDescriptorsEditionForm.setValue(FamilyDS.PROC_STATUS,
-                OperationsWeb.getCoreMessages().getString(OperationsWeb.getCoreMessages().procStatusEnum() + familyDto.getProcStatus().getName()));
+        productionDescriptorsEditionForm.setValue(FamilyDS.PROC_STATUS, CommonUtils.getProcStatusName(familyDto.getProcStatus()));
         productionDescriptorsEditionForm.setValue(FamilyDS.PROC_STATUS_VIEW, familyDto.getProcStatus().toString());
         productionDescriptorsEditionForm.setValue(FamilyDS.CREATED_DATE, familyDto.getCreatedDate());
         productionDescriptorsEditionForm.setValue(FamilyDS.INTERNAL_INVENTORY_DATE, familyDto.getInternalInventoryDate());

@@ -14,7 +14,6 @@ import org.siemac.metamac.statistical.operations.web.client.utils.OperationsList
 import org.siemac.metamac.statistical.operations.web.shared.criteria.OperationCriteria;
 import org.siemac.metamac.web.common.client.MetamacWebCommon;
 import org.siemac.metamac.web.common.client.constants.CommonWebConstants;
-import org.siemac.metamac.web.common.client.utils.ApplicationEditionLanguages;
 import org.siemac.metamac.web.common.client.widgets.BaseAdvancedSearchSectionStack;
 import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
@@ -50,10 +49,8 @@ public class OperationsSearchSectionStack extends BaseAdvancedSearchSectionStack
         advancedSearchForm.setVisible(false);
         TextItem title = new TextItem(OperationDS.TITLE, getConstants().operationTitle());
         TextItem code = new TextItem(OperationDS.CODE, getConstants().operationCode());
-        I18nSelectItem productionVersionProcStatus = new I18nSelectItem(OperationDS.STATUS, getConstants().operationStatus(), CommonUtils.getStatusEnumValueToKey(),
-                ApplicationEditionLanguages.getCurrentLocale());
-        I18nSelectItem edatosMigrationStatus = new I18nSelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus(), CommonUtils.getEdatosMigrationStatusEnumValueToKey(),
-                ApplicationEditionLanguages.getCurrentLocale());
+        I18nSelectItem productionVersionProcStatus = CommonUtils.createStatusSelectItem(OperationDS.STATUS, getConstants().operationStatus());
+        I18nSelectItem edatosMigrationStatus = CommonUtils.createEdatosMigrationStatusSelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus());
 
         CustomButtonItem searchItem = new CustomButtonItem(ADVANCED_SEARCH_ITEM_NAME, MetamacWebCommon.getConstants().search());
         searchItem.setColSpan(4);

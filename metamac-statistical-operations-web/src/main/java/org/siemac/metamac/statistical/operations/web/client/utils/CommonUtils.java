@@ -24,7 +24,6 @@ import org.siemac.metamac.statistical.operations.web.client.constants.Statistica
 import org.siemac.metamac.web.common.client.resources.GlobalResources;
 import org.siemac.metamac.web.common.client.utils.ApplicationEditionLanguages;
 import org.siemac.metamac.web.common.client.utils.I18nEnumMessages;
-import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 import org.siemac.metamac.web.common.shared.utils.SharedTokens;
 
 import com.google.gwt.http.client.URL;
@@ -34,9 +33,9 @@ import com.smartgwt.client.widgets.form.validator.LengthRangeValidator;
 
 public class CommonUtils {
 
-    private static final String                                          STATUS_ENUM_PREFIX                  = "statusEnum";
-    private static final String                                          EDATOS_MIGRATION_STATUS_ENUM_PREFIX = "edatosMigrationStatusEnum";
-    private static final String                                          PROC_STATUS_ENUM_PREFIX             = "procStatusEnum";
+    public static final String                                           STATUS_ENUM_PREFIX                  = "statusEnum";
+    public static final String                                           EDATOS_MIGRATION_STATUS_ENUM_PREFIX = "edatosMigrationStatusEnum";
+    public static final String                                           PROC_STATUS_ENUM_PREFIX             = "procStatusEnum";
 
     private static final EnumMap<StreamMessageStatusEnum, ImageResource> ICON_STREAM_MESSAGE_STATUS = new EnumMap(StreamMessageStatusEnum.class);
 
@@ -46,14 +45,6 @@ public class CommonUtils {
         ICON_STREAM_MESSAGE_STATUS.put(StreamMessageStatusEnum.FAILED, GlobalResources.RESOURCE.errorSmart());
         ICON_STREAM_MESSAGE_STATUS.put(StreamMessageStatusEnum.PENDING, GlobalResources.RESOURCE.warn());
         ICON_STREAM_MESSAGE_STATUS.put(StreamMessageStatusEnum.SENT, GlobalResources.RESOURCE.success());
-    }
-
-    public static I18nSelectItem createStatusSelectItem(String name, String title) {
-        return createEnumSelectItem(name, title, StatusEnum.values(), STATUS_ENUM_PREFIX);
-    }
-
-    public static I18nSelectItem createEdatosMigrationStatusSelectItem(String name, String title) {
-        return createEnumSelectItem(name, title, EdatosMigrationStatusEnum.values(), EDATOS_MIGRATION_STATUS_ENUM_PREFIX);
     }
 
     public static String getProcStatusName(ProcStatusEnum procStatus) {
@@ -68,20 +59,14 @@ public class CommonUtils {
         return getEditionLocaleEnumName(EDATOS_MIGRATION_STATUS_ENUM_PREFIX, edatosMigrationStatus);
     }
 
-    private static I18nSelectItem createEnumSelectItem(String name, String title, Enum[] values, String keyPrefix) {
-        registerEditionLanguageEnumMessages();
-        return new I18nSelectItem(name, title, values, keyPrefix);
-    }
-
     private static String getEditionLocaleEnumName(String keyPrefix, Enum enumValue) {
         if (enumValue == null) {
             return StringUtils.EMPTY;
         }
-        registerEditionLanguageEnumMessages();
         return I18nEnumMessages.get(keyPrefix + enumValue.name(), enumValue.name());
     }
 
-    private static void registerEditionLanguageEnumMessages() {
+    public static void registerEditionLanguageEnumMessages() {
         String editionLocale = ApplicationEditionLanguages.getCurrentLocale();
         if (editionLocale != null && editionLocale.equals(registeredEnumMessagesLocale)) {
             return;

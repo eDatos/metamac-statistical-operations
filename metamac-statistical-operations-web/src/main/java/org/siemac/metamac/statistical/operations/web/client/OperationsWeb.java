@@ -42,6 +42,12 @@ public class OperationsWeb extends MetamacSecurityEntryPoint {
     }
 
     @Override
+    protected void onBeforeLoadApplication() {
+        CommonUtils.registerEditionLanguageEnumMessages();
+        super.onBeforeLoadApplication();
+    }
+
+    @Override
     protected String[] getPropertiesToLoad() {
         return new String[]{StatisticalOperationsConfigurationConstants.DEFAULT_CODELIST_TEMPORAL_GRANULARITY_URN,
                 StatisticalOperationsConfigurationConstants.DEFAULT_CODELIST_GEOGRAPHICAL_GRANULARITY_URN};

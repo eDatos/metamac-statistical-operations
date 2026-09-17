@@ -821,7 +821,7 @@ public class OperationViewImpl extends ViewWithUiHandlers<OperationUiHandlers> i
 		currentlyActiveItem = new CustomCheckboxItem(OperationDS.CURRENTLY_ACTIVE, getConstants().operationCurrentlyActive());
 
 
-		statusItem = CommonUtils.createStatusSelectItem(OperationDS.STATUS, getConstants().operationStatus());
+		statusItem = new I18nSelectItem(OperationDS.STATUS, getConstants().operationStatus(), StatusEnum.values(), CommonUtils.STATUS_ENUM_PREFIX);
 		statusItem.setValidators(new CustomRequiredValidator() {
 
 			@Override
@@ -830,7 +830,8 @@ public class OperationViewImpl extends ViewWithUiHandlers<OperationUiHandlers> i
 			}
 		});
 
-		edatosMigrationStatusItem = CommonUtils.createEdatosMigrationStatusSelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus());
+		edatosMigrationStatusItem = new I18nSelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus(), EdatosMigrationStatusEnum.values(),
+				CommonUtils.EDATOS_MIGRATION_STATUS_ENUM_PREFIX);
 		edatosMigrationStatusItem.setRequired(true);
 
 		ViewTextItem procStatus = new ViewTextItem(OperationDS.PROC_STATUS, getConstants().operationProcStatus());

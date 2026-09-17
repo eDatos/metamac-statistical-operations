@@ -39,8 +39,6 @@ public class CommonUtils {
 
     private static final EnumMap<StreamMessageStatusEnum, ImageResource> ICON_STREAM_MESSAGE_STATUS = new EnumMap(StreamMessageStatusEnum.class);
 
-    private static String                                                registeredEnumMessagesLocale;
-
     static {
         ICON_STREAM_MESSAGE_STATUS.put(StreamMessageStatusEnum.FAILED, GlobalResources.RESOURCE.errorSmart());
         ICON_STREAM_MESSAGE_STATUS.put(StreamMessageStatusEnum.PENDING, GlobalResources.RESOURCE.warn());
@@ -67,11 +65,8 @@ public class CommonUtils {
     }
 
     public static void registerEditionLanguageEnumMessages() {
-        String editionLocale = ApplicationEditionLanguages.getCurrentLocale();
-        if (editionLocale != null && editionLocale.equals(registeredEnumMessagesLocale)) {
-            return;
-        }
         OperationsEnumBundle bundle = OperationsEnumBundle.ENUM_BUNDLE;
+        String editionLocale = ApplicationEditionLanguages.getCurrentLocale();
         String bundleText;
         if (ApplicationEditionLanguages.SPANISH.equals(editionLocale)) {
             bundleText = bundle.messagesEs().getText();
@@ -83,7 +78,6 @@ public class CommonUtils {
             bundleText = bundle.messagesEn().getText();
         }
         I18nEnumMessages.register(bundleText);
-        registeredEnumMessagesLocale = editionLocale;
     }
 
     public static String getUsernameUser(String fullname) {

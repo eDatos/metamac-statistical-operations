@@ -14,6 +14,7 @@ import org.siemac.metamac.statistical.operations.web.client.utils.ConfigurationP
 import org.siemac.metamac.statistical.operations.web.shared.external.GetExternalResourcesAction;
 import org.siemac.metamac.statistical.operations.web.shared.external.GetExternalResourcesResult;
 import org.siemac.metamac.web.common.client.MetamacSecurityEntryPoint;
+import org.siemac.metamac.web.common.client.utils.ApplicationEditionLanguages;
 import org.siemac.metamac.web.common.client.gin.MetamacWebGinjector;
 import org.siemac.metamac.web.common.shared.criteria.SrmExternalResourceRestCriteria;
 
@@ -43,7 +44,7 @@ public class OperationsWeb extends MetamacSecurityEntryPoint {
 
     @Override
     protected void onBeforeLoadApplication() {
-        CommonUtils.registerEditionLanguageEnumMessages();
+        ApplicationEditionLanguages.registerEnumMessages(OperationsEnumBundle.ENUM_BUNDLE);
         super.onBeforeLoadApplication();
     }
 

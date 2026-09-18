@@ -18,11 +18,9 @@ import org.siemac.metamac.statistical.operations.core.enume.domain.EdatosMigrati
 import org.siemac.metamac.statistical.operations.core.enume.domain.ProcStatusEnum;
 import org.siemac.metamac.statistical.operations.core.enume.domain.StatusEnum;
 import org.siemac.metamac.statistical.operations.core.enume.domain.StreamMessageStatusEnum;
-import org.siemac.metamac.statistical.operations.web.client.OperationsEnumBundle;
 import org.siemac.metamac.statistical.operations.web.client.OperationsWeb;
 import org.siemac.metamac.statistical.operations.web.client.constants.StatisticalOperationsWebConstants;
 import org.siemac.metamac.web.common.client.resources.GlobalResources;
-import org.siemac.metamac.web.common.client.utils.ApplicationEditionLanguages;
 import org.siemac.metamac.web.common.client.utils.I18nEnumMessages;
 import org.siemac.metamac.web.common.shared.utils.SharedTokens;
 
@@ -62,22 +60,6 @@ public class CommonUtils {
             return StringUtils.EMPTY;
         }
         return I18nEnumMessages.get(keyPrefix + enumValue.name(), enumValue.name());
-    }
-
-    public static void registerEditionLanguageEnumMessages() {
-        OperationsEnumBundle bundle = OperationsEnumBundle.ENUM_BUNDLE;
-        String editionLocale = ApplicationEditionLanguages.getCurrentLocale();
-        String bundleText;
-        if (ApplicationEditionLanguages.SPANISH.equals(editionLocale)) {
-            bundleText = bundle.messagesEs().getText();
-        } else if (ApplicationEditionLanguages.CATALAN.equals(editionLocale)) {
-            bundleText = bundle.messagesCa().getText();
-        } else if (ApplicationEditionLanguages.PORTUGUESE.equals(editionLocale)) {
-            bundleText = bundle.messagesPt().getText();
-        } else {
-            bundleText = bundle.messagesEn().getText();
-        }
-        I18nEnumMessages.register(bundleText);
     }
 
     public static String getUsernameUser(String fullname) {

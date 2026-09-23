@@ -44,7 +44,7 @@ public class OperationsWeb extends MetamacSecurityEntryPoint {
 
     @Override
     protected void onBeforeLoadApplication() {
-        ApplicationEditionLanguages.registerEnumMessages(OperationsEnumBundle.ENUM_BUNDLE);
+        ApplicationEditionLanguages.registerEnumMessages(OperationsEnumBundle.ENUM_BUNDLE, getWebGinjector().getDispatcher());
         super.onBeforeLoadApplication();
     }
 

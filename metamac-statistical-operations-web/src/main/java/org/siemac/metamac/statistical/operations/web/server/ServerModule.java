@@ -64,11 +64,13 @@ import org.siemac.metamac.web.common.server.handlers.GetLoginPageUrlActionHandle
 import org.siemac.metamac.web.common.server.handlers.GetNavigationBarUrlActionHandler;
 import org.siemac.metamac.web.common.server.handlers.LoadConfigurationPropertiesActionHandler;
 import org.siemac.metamac.web.common.server.handlers.MockCASUserActionHandler;
+import org.siemac.metamac.web.common.server.handlers.ParseEnumMessagesActionHandler;
 import org.siemac.metamac.web.common.shared.CloseSessionAction;
 import org.siemac.metamac.web.common.shared.GetLoginPageUrlAction;
 import org.siemac.metamac.web.common.shared.GetNavigationBarUrlAction;
 import org.siemac.metamac.web.common.shared.LoadConfigurationPropertiesAction;
 import org.siemac.metamac.web.common.shared.MockCASUserAction;
+import org.siemac.metamac.web.common.shared.ParseEnumMessagesAction;
 import org.siemac.metamac.web.common.shared.ValidateTicketAction;
 import org.springframework.stereotype.Component;
 
@@ -131,6 +133,7 @@ public class ServerModule extends HandlerModule {
 
         bindHandler(LoadConfigurationPropertiesAction.class, LoadConfigurationPropertiesActionHandler.class);
         bindHandler(GetHelpUrlAction.class, GetHelpUrlActionHandler.class);
+        bindHandler(ParseEnumMessagesAction.class, ParseEnumMessagesActionHandler.class);
 
         // This action should be removed to use CAS authentication
         bindHandler(MockCASUserAction.class, MockCASUserActionHandler.class);

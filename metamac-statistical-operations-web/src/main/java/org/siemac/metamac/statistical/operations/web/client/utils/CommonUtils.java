@@ -21,7 +21,7 @@ import org.siemac.metamac.statistical.operations.core.enume.domain.StreamMessage
 import org.siemac.metamac.statistical.operations.web.client.OperationsWeb;
 import org.siemac.metamac.statistical.operations.web.client.constants.StatisticalOperationsWebConstants;
 import org.siemac.metamac.web.common.client.resources.GlobalResources;
-import org.siemac.metamac.web.common.client.utils.I18nEnumMessages;
+import org.siemac.metamac.web.common.client.utils.I18nMessages;
 import org.siemac.metamac.web.common.shared.utils.SharedTokens;
 
 import com.google.gwt.http.client.URL;
@@ -59,7 +59,7 @@ public class CommonUtils {
         if (enumValue == null) {
             return StringUtils.EMPTY;
         }
-        return I18nEnumMessages.get(keyPrefix + enumValue.name(), enumValue.name());
+        return I18nMessages.get(keyPrefix + enumValue.name(), enumValue.name());
     }
 
     public static String getUsernameUser(String fullname) {

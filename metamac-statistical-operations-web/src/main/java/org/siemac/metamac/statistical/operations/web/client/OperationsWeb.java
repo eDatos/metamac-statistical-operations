@@ -19,6 +19,7 @@ import org.siemac.metamac.web.common.client.gin.MetamacWebGinjector;
 import org.siemac.metamac.web.common.shared.criteria.SrmExternalResourceRestCriteria;
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.rpc.AsyncCallback;
 
 /**
@@ -44,7 +45,16 @@ public class OperationsWeb extends MetamacSecurityEntryPoint {
 
     @Override
     protected void onBeforeLoadApplication() {
-        ApplicationEditionLanguages.registerEnumMessages(OperationsEnumBundle.ENUM_BUNDLE, getWebGinjector().getDispatcher());
+        ApplicationEditionLanguages.registerMessages(OperationsEnumBundle.ENUM_BUNDLE, getWebGinjector().getDispatcher(), new Command() {
+
+            @Override
+            public void execute() {
+                continueLoadApplication();
+            }
+        });
+    }
+
+    private void continueLoadApplication() {
         super.onBeforeLoadApplication();
     }
 

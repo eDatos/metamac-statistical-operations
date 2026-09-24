@@ -31,7 +31,6 @@ public class OperationsWeb extends MetamacSecurityEntryPoint {
 
     private static MetamacPrincipal            principal;
     private static OperationsWebConstants      constants;
-    private static OperationsWebCoreMessages   coreMessages;
     private static OperationsWebMessages       messages;
 
     public static final OperationsWebGinjector ginjector        = GWT.create(OperationsWebGinjector.class);
@@ -73,13 +72,6 @@ public class OperationsWeb extends MetamacSecurityEntryPoint {
             constants = (OperationsWebConstants) GWT.create(OperationsWebConstants.class);
         }
         return constants;
-    }
-
-    public static OperationsWebCoreMessages getCoreMessages() {
-        if (coreMessages == null) {
-            coreMessages = (OperationsWebCoreMessages) GWT.create(OperationsWebCoreMessages.class);
-        }
-        return coreMessages;
     }
 
     public static OperationsWebMessages getMessages() {

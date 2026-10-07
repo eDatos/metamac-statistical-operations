@@ -51,9 +51,9 @@ public class OperationsSearchSectionStack extends BaseAdvancedSearchSectionStack
         advancedSearchForm.setVisible(false);
         TextItem title = new TextItem(OperationDS.TITLE, getConstants().operationTitle());
         TextItem code = new TextItem(OperationDS.CODE, getConstants().operationCode());
-        I18nSelectItem productionVersionProcStatus = new I18nSelectItem(OperationDS.STATUS, getConstants().operationStatus(), StatusEnum.values(), CommonUtils.STATUS_ENUM_PREFIX);
+        I18nSelectItem productionVersionProcStatus = new I18nSelectItem(OperationDS.STATUS, getConstants().operationStatus(), StatusEnum.values(), CommonUtils.STATUS_ENUM_PREFIX, false);
         I18nSelectItem edatosMigrationStatus = new I18nSelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus(), EdatosMigrationStatusEnum.values(),
-                CommonUtils.EDATOS_MIGRATION_STATUS_ENUM_PREFIX);
+                CommonUtils.EDATOS_MIGRATION_STATUS_ENUM_PREFIX, false);
 
         CustomButtonItem searchItem = new CustomButtonItem(ADVANCED_SEARCH_ITEM_NAME, MetamacWebCommon.getConstants().search());
         searchItem.setColSpan(4);

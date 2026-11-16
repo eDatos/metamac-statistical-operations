@@ -4,6 +4,7 @@ import javax.annotation.PostConstruct;
 
 import org.apache.cxf.jaxrs.client.JAXRSClientFactory;
 import org.apache.cxf.jaxrs.client.WebClient;
+import org.apache.cxf.transport.common.gzip.GZIPInInterceptor;
 import org.siemac.edatos.core.common.constants.CoreCommonConstants;
 import org.siemac.metamac.common_metadata.rest.external.v1_0.service.CommonMetadataV1_0;
 import org.siemac.metamac.core.common.conf.ConfigurationService;
@@ -30,6 +31,8 @@ public class MetamacApisLocator {
 
         baseApi = configurationService.retrieveSrmExternalApiUrlBase();
         srmRestExternalFacadeV10 = JAXRSClientFactory.create(baseApi, SrmRestExternalFacadeV10.class, null, true);
+        // Decompress gzipped responses. Interceptors survive Client.reset(), headers do not.
+        WebClient.getConfig(srmRestExternalFacadeV10).getInInterceptors().add(new GZIPInInterceptor());
     }
 
     public CommonMetadataV1_0 getCommonMetadataRestExternalFacadeV10() {
@@ -43,7 +46,7 @@ public class MetamacApisLocator {
     public SrmRestExternalFacadeV10 getSrmRestExternalFacadeV10() {
         // reset thread context
         WebClient.client(srmRestExternalFacadeV10).reset();
-        WebClient.client(srmRestExternalFacadeV10).accept("application/xml").header(CoreCommonConstants.API_KEY_PARAMETER, apiKey);
+        WebClient.client(srmRestExternalFacadeV10).accept("application/xml").acceptEncoding("gzip").header(CoreCommonConstants.API_KEY_PARAMETER, apiKey);
 
         return srmRestExternalFacadeV10;
     }

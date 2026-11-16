@@ -11,11 +11,17 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import javax.persistence.EntityManager;
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.PersistenceContext;
+
 import org.apache.commons.lang.RandomStringUtils;
 import org.fornax.cartridges.sculptor.framework.accessapi.ConditionalCriteria;
 import org.fornax.cartridges.sculptor.framework.domain.LeafProperty;
 import org.fornax.cartridges.sculptor.framework.domain.PagedResult;
 import org.fornax.cartridges.sculptor.framework.domain.PagingParameter;
+import org.hibernate.SessionFactory;
+import org.hibernate.ejb.HibernateEntityManagerFactory;
 import org.joda.time.DateTime;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -65,6 +71,12 @@ public class StatisticalOperationsBaseServiceTest extends StatisticalOperationsB
 
     @Autowired
     private final PlatformTransactionManager    transactionManager = null;
+
+    @Autowired
+    private EntityManagerFactory entityManagerFactory;
+
+    @PersistenceContext(unitName = "StatisticalOperationsEntityManagerFactory")
+    private EntityManager entityManager;
 
     /**************************************************************************
      * Family Tests
@@ -540,6 +552,41 @@ public class StatisticalOperationsBaseServiceTest extends StatisticalOperationsB
 
         assertTrue(operationsList2.getValues().size() != 0);
         assertEquals(2, operationsList2.getPageSize());
+    }
+
+    @Test
+    public void testFindOperationByConditionUsesBatchFetchingForInternationalStrings() throws MetamacException {
+        int numberOfOperations = 10;
+        for (int i = 0; i < numberOfOperations; i++) {
+            statisticalOperationsBaseService.createOperation(getServiceContextAdministrador(), createOperation());
+        }
+
+        List<ConditionalCriteria> conditions = criteriaFor(Operation.class).withProperty(org.siemac.metamac.statistical.operations.core.domain.OperationProperties.code()).like("OPE-%")
+                .distinctRoot().build();
+        PagingParameter pagingParameter = PagingParameter.pageAccess(numberOfOperations, 1, true);
+
+        // Force a fresh read from the DB: flush the pending inserts and detach everything from the persistence context,
+        // so the query below really exercises Hibernate's lazy-loading/batching instead of returning already-managed instances
+        entityManager.flush();
+        entityManager.clear();
+
+        SessionFactory sessionFactory = ((HibernateEntityManagerFactory) entityManagerFactory).getSessionFactory();
+        sessionFactory.getStatistics().setStatisticsEnabled(true);
+        sessionFactory.getStatistics().clear();
+
+        // Same paginated method used by StatisticalOperationsRestExternalFacadeV10Impl.findOperations() in production
+        PagedResult<Operation> operationsResult = statisticalOperationsBaseService.findOperationByCondition(getServiceContextAdministrador(), conditions, pagingParameter);
+        for (Operation operation : operationsResult.getValues()) {
+            operation.getTitle().getTexts();
+            operation.getAcronym().getTexts();
+        }
+
+        // The Criteria/paging queries (ids + join + count) do not grow with N; what reveals the N+1 is how many times
+        // Hibernate has to fetch the "texts" collection of each InternationalString.title separately
+        long collectionFetchCount = sessionFactory.getStatistics().getCollectionFetchCount();
+        assertTrue("Expected few fetches of the InternationalString.texts collection thanks to Hibernate batch fetching "
+                + "(hibernate.default_batch_fetch_size in entity-manager-factory.xml); executed " + collectionFetchCount + " collection fetches for " + numberOfOperations
+                + " operations. If this fails, check that property is still active.", collectionFetchCount < numberOfOperations);
     }
 
     @Override

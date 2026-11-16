@@ -78,6 +78,12 @@ public class SrmRestInternalFacadeImpl implements SrmRestInternalFacade {
     @Override
     public CategoryResourceInternal retrieveCategoryByCategoryElement(String categorySchemeUrn, String categoryElementCode) {
         try {
+            // The query grammar has no escaping for quotes inside a string literal (STRING : '"' ~('"')* '"' | ...),
+            // so a code containing one could never be represented safely - treat it as not found instead of sending a broken/exploitable query
+            if (categoryElementCode.contains(DOUBLE_QUOTE)) {
+                return null;
+            }
+
             String fields = "+categoryElement";
 
             String[] params = UrnUtils.splitUrnItemScheme(categorySchemeUrn);
@@ -85,7 +91,9 @@ public class SrmRestInternalFacadeImpl implements SrmRestInternalFacade {
             String resourceId = params[1];
             String version = params[2];
 
-            Categories categories = restApiLocator.getSrmRestInternalFacadeV10().findCategories(agencyId, resourceId, version, null, null, null, null, fields);
+            String query = buildQueryCategoryElementCode(categoryElementCode);
+
+            Categories categories = restApiLocator.getSrmRestInternalFacadeV10().findCategories(agencyId, resourceId, version, query, null, null, null, fields);
             if (categories.getCategories() != null && !categories.getCategories().isEmpty()) {
                 for (CategoryResourceInternal category : categories.getCategories()) {
                     if (category.getCategoryElement() != null && category.getCategoryElement().getId().equals(categoryElementCode)) {
@@ -150,6 +158,11 @@ public class SrmRestInternalFacadeImpl implements SrmRestInternalFacade {
         } catch (Exception e) {
             throw toRestException(e);
         }
+    }
+
+    private String buildQueryCategoryElementCode(String categoryElementCode) {
+        return new StringBuilder(CategoryCriteriaPropertyRestriction.CATEGORY_ELEMENT_CODE.value()).append(RestApiConstants.BLANK).append(ComparisonOperator.EQ).append(RestApiConstants.BLANK)
+                .append(DOUBLE_QUOTE).append(categoryElementCode).append(DOUBLE_QUOTE).toString();
     }
 
     // build queries for LIKE, ILIKE AND IN

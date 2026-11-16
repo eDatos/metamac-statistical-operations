@@ -21,7 +21,7 @@
             <props>
                 <!-- These properties override persistence-test.xml -->
                 <prop key="hibernate.default_schema">${metamac.statistical_operations.db.default_schema}</prop>
-                <!-- EDATOS-6058: same batch fetching as production (entity-manager-factory.xml), so a regression here is caught by tests -->
+                <!-- same batch fetching as production (entity-manager-factory.xml), so a regression here is caught by tests -->
                 <prop key="hibernate.default_batch_fetch_size">100</prop>
                 <prop key="hibernate.generate_statistics">true</prop>
             </props>

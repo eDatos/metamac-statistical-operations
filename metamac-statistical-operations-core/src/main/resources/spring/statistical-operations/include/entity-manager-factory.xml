@@ -16,7 +16,7 @@
             <props>
                 <!-- These properties override persistence.xml -->
                 <!-- <prop key="hibernate.show_sql">false</prop> -->
-                <!-- EDATOS-6058: Enable batch fetching to reduce N+1 queries -->
+                <!-- Enable batch fetching to reduce N+1 queries -->
                 <prop key="hibernate.default_batch_fetch_size">100</prop>
                 <prop key="hibernate.ejb.cfgfile">hibernate.cfg.xml</prop>
                 <prop key="query.substitutions">true 1, false 0</prop>

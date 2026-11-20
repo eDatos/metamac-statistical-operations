@@ -1,7 +1,6 @@
 package org.siemac.metamac.statistical.operations.web.client.utils;
 
 import static org.siemac.metamac.statistical.operations.web.client.OperationsWeb.getConstants;
-import static org.siemac.metamac.statistical.operations.web.client.OperationsWeb.getCoreMessages;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -22,6 +21,7 @@ import org.siemac.metamac.statistical.operations.core.enume.domain.StreamMessage
 import org.siemac.metamac.statistical.operations.web.client.OperationsWeb;
 import org.siemac.metamac.statistical.operations.web.client.constants.StatisticalOperationsWebConstants;
 import org.siemac.metamac.web.common.client.resources.GlobalResources;
+import org.siemac.metamac.web.common.client.utils.I18nMessages;
 import org.siemac.metamac.web.common.shared.utils.SharedTokens;
 
 import com.google.gwt.http.client.URL;
@@ -31,8 +31,9 @@ import com.smartgwt.client.widgets.form.validator.LengthRangeValidator;
 
 public class CommonUtils {
 
-    private static LinkedHashMap<String, String>                         statusEnumHashMap;
-    private static LinkedHashMap<String, String>                         edatosMigrationStatusEnumHashMap;
+    public static final String                                           STATUS_ENUM_PREFIX                  = "statusEnum";
+    public static final String                                           EDATOS_MIGRATION_STATUS_ENUM_PREFIX = "edatosMigrationStatusEnum";
+    public static final String                                           PROC_STATUS_ENUM_PREFIX             = "procStatusEnum";
 
     private static final EnumMap<StreamMessageStatusEnum, ImageResource> ICON_STREAM_MESSAGE_STATUS = new EnumMap(StreamMessageStatusEnum.class);
 
@@ -42,47 +43,23 @@ public class CommonUtils {
         ICON_STREAM_MESSAGE_STATUS.put(StreamMessageStatusEnum.SENT, GlobalResources.RESOURCE.success());
     }
 
-    public static LinkedHashMap<String, String> getStatusEnumHashMap() {
-        if (statusEnumHashMap == null) {
-            statusEnumHashMap = new LinkedHashMap<String, String>();
-            for (StatusEnum s : StatusEnum.values()) {
-                String value = getCoreMessages().getString(getCoreMessages().statusEnum() + s.getName());
-                statusEnumHashMap.put(s.toString(), value);
-            }
-        }
-        return statusEnumHashMap;
+    public static String getProcStatusName(ProcStatusEnum procStatus) {
+        return getEditionLocaleEnumName(PROC_STATUS_ENUM_PREFIX, procStatus);
     }
 
-    public static LinkedHashMap<String, String> getEdatosMigrationStatusEnumHashMap() {
-        if (edatosMigrationStatusEnumHashMap == null) {
-            edatosMigrationStatusEnumHashMap = new LinkedHashMap<String, String>();
-            for (EdatosMigrationStatusEnum s : EdatosMigrationStatusEnum.values()) {
-                String value = getCoreMessages().getString(getCoreMessages().edatosMigrationStatusEnum() + s.getName());
-                edatosMigrationStatusEnumHashMap.put(s.toString(), value);
-            }
-        }
-        return edatosMigrationStatusEnumHashMap;
-    }
-
-    public static String getProcStatusName(ProcStatusEnum procStatusEnum) {
-        if (procStatusEnum != null) {
-            return getCoreMessages().getString(getCoreMessages().procStatusEnum() + procStatusEnum.getName());
-        }
-        return StringUtils.EMPTY;
-    }
-
-    public static String getStatusName(StatusEnum statusEnum) {
-        if (statusEnum != null) {
-            return getCoreMessages().getString(getCoreMessages().statusEnum() + statusEnum.getName());
-        }
-        return StringUtils.EMPTY;
+    public static String getStatusName(StatusEnum status) {
+        return getEditionLocaleEnumName(STATUS_ENUM_PREFIX, status);
     }
 
     public static String getEdatosMigrationStatusName(EdatosMigrationStatusEnum edatosMigrationStatus) {
-        if (edatosMigrationStatus != null) {
-            return getCoreMessages().getString(getCoreMessages().edatosMigrationStatusEnum() + edatosMigrationStatus.getName());
+        return getEditionLocaleEnumName(EDATOS_MIGRATION_STATUS_ENUM_PREFIX, edatosMigrationStatus);
+    }
+
+    private static String getEditionLocaleEnumName(String keyPrefix, Enum enumValue) {
+        if (enumValue == null) {
+            return StringUtils.EMPTY;
         }
-        return StringUtils.EMPTY;
+        return I18nMessages.get(keyPrefix + enumValue.name(), enumValue.name());
     }
 
     public static String getUsernameUser(String fullname) {

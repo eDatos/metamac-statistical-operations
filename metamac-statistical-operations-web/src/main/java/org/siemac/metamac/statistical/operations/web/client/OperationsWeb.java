@@ -15,9 +15,11 @@ import org.siemac.metamac.statistical.operations.web.shared.external.GetExternal
 import org.siemac.metamac.statistical.operations.web.shared.external.GetExternalResourcesResult;
 import org.siemac.metamac.web.common.client.MetamacSecurityEntryPoint;
 import org.siemac.metamac.web.common.client.gin.MetamacWebGinjector;
+import org.siemac.metamac.web.common.client.utils.ApplicationEditionLanguages;
 import org.siemac.metamac.web.common.shared.criteria.SrmExternalResourceRestCriteria;
 
 import com.google.gwt.core.client.GWT;
+import com.google.gwt.user.client.Command;
 import com.google.gwt.user.client.rpc.AsyncCallback;
 
 /**
@@ -29,7 +31,6 @@ public class OperationsWeb extends MetamacSecurityEntryPoint {
 
     private static MetamacPrincipal            principal;
     private static OperationsWebConstants      constants;
-    private static OperationsWebCoreMessages   coreMessages;
     private static OperationsWebMessages       messages;
 
     public static final OperationsWebGinjector ginjector        = GWT.create(OperationsWebGinjector.class);
@@ -39,6 +40,21 @@ public class OperationsWeb extends MetamacSecurityEntryPoint {
         setUncaughtExceptionHandler();
 
         prepareApplication(SECURITY_ENABLED);
+    }
+
+    @Override
+    protected void onBeforeLoadApplication() {
+        ApplicationEditionLanguages.registerMessages(OperationsEnumBundle.ENUM_BUNDLE, getWebGinjector().getDispatcher(), new Command() {
+
+            @Override
+            public void execute() {
+                continueLoadApplication();
+            }
+        });
+    }
+
+    private void continueLoadApplication() {
+        super.onBeforeLoadApplication();
     }
 
     @Override
@@ -56,13 +72,6 @@ public class OperationsWeb extends MetamacSecurityEntryPoint {
             constants = (OperationsWebConstants) GWT.create(OperationsWebConstants.class);
         }
         return constants;
-    }
-
-    public static OperationsWebCoreMessages getCoreMessages() {
-        if (coreMessages == null) {
-            coreMessages = (OperationsWebCoreMessages) GWT.create(OperationsWebCoreMessages.class);
-        }
-        return coreMessages;
     }
 
     public static OperationsWebMessages getMessages() {

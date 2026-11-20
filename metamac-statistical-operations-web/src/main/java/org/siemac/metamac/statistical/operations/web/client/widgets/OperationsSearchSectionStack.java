@@ -6,6 +6,8 @@ import java.util.List;
 
 import org.siemac.metamac.core.common.util.shared.StringUtils;
 import org.siemac.metamac.statistical.operations.core.dto.OfficialityTypeDto;
+import org.siemac.metamac.statistical.operations.core.enume.domain.EdatosMigrationStatusEnum;
+import org.siemac.metamac.statistical.operations.core.enume.domain.StatusEnum;
 import org.siemac.metamac.statistical.operations.web.client.model.ds.OperationDS;
 import org.siemac.metamac.statistical.operations.web.client.operation.presenter.OperationListPresenter;
 import org.siemac.metamac.statistical.operations.web.client.operation.view.handlers.OperationListUiHandlers;
@@ -18,6 +20,7 @@ import org.siemac.metamac.web.common.client.widgets.BaseAdvancedSearchSectionSta
 import org.siemac.metamac.web.common.client.widgets.form.GroupDynamicForm;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomButtonItem;
 import org.siemac.metamac.web.common.client.widgets.form.fields.CustomDateItem;
+import org.siemac.metamac.web.common.client.widgets.form.fields.I18nSelectItem;
 
 import com.smartgwt.client.widgets.form.fields.FormItem;
 import com.smartgwt.client.widgets.form.fields.SelectItem;
@@ -48,10 +51,9 @@ public class OperationsSearchSectionStack extends BaseAdvancedSearchSectionStack
         advancedSearchForm.setVisible(false);
         TextItem title = new TextItem(OperationDS.TITLE, getConstants().operationTitle());
         TextItem code = new TextItem(OperationDS.CODE, getConstants().operationCode());
-        SelectItem productionVersionProcStatus = new SelectItem(OperationDS.STATUS, getConstants().operationStatus());
-        productionVersionProcStatus.setValueMap(CommonUtils.getStatusEnumHashMap());
-        SelectItem edatosMigrationStatus = new SelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus());
-        edatosMigrationStatus.setValueMap(CommonUtils.getEdatosMigrationStatusEnumHashMap());
+        I18nSelectItem productionVersionProcStatus = new I18nSelectItem(OperationDS.STATUS, getConstants().operationStatus(), StatusEnum.values(), CommonUtils.STATUS_ENUM_PREFIX, false);
+        I18nSelectItem edatosMigrationStatus = new I18nSelectItem(OperationDS.EDATOS_MIGRATION_STATUS, getConstants().edatosMigrationStatus(), EdatosMigrationStatusEnum.values(),
+                CommonUtils.EDATOS_MIGRATION_STATUS_ENUM_PREFIX, false);
 
         CustomButtonItem searchItem = new CustomButtonItem(ADVANCED_SEARCH_ITEM_NAME, MetamacWebCommon.getConstants().search());
         searchItem.setColSpan(4);

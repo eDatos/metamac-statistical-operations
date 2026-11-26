@@ -14,7 +14,7 @@ actualización de la versión 1.0.0 a la 2.0.0.*
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
-## 6.4.0 a 6.4.1-SNAPSHOT
+## 6.4.0 a 6.5.0
 * **Atención especial IBESTAT:** Hay una petición de cambio de datos. Por tanto, hay scripts que **SÓLO se ejecutarán en IBESTAT**:
 
 - 1. Ejecutar sólo en IBESTAT los scripts de la carpeta [etc/changes-from-release/6.4.0/db/statistical-operations/postgresql/ibestat](etc/changes-from-release/6.4.0/db/statistical-operations/postgresql/ibestat). El resto de institutos no requieren cambios de datos.
